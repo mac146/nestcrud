@@ -13,14 +13,14 @@ export class UserService {
   ) {}
 
   async createUser(dto: CreateUserDto): Promise<User> {
-    // Check if email already exists
+    
     const existingUser = await this.userRepo.findOneBy({ email: dto.email });
     if (existingUser) {
       throw new ConflictException('Email already exists');
     }
 
-    const user = this.userRepo.create(dto); // creates new User instance
-    return this.userRepo.save(user);       // saves to DB
+    const user = this.userRepo.create(dto); 
+    return this.userRepo.save(user);       
   }
 
   findAllUsers(): Promise<User[]> {
